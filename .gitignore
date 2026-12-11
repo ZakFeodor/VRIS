@@ -1,0 +1,4 @@
+/.venv/
+/habit_tracker.db
+*.sqlite
+*.sqlite3
