@@ -171,5 +171,5 @@ def logout(request: Request, session: Session = Depends(get_db)):
             session.commit()
 
     response = RedirectResponse(url="/login?msg=logged_out", status_code=303)
-    response.delete_cookie("session_id", samesite="lax")
+    response.delete_cookie("session_id")
     return response
