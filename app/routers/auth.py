@@ -146,9 +146,7 @@ def post_login(
     response.set_cookie(
         key="session_id",
         value=session_id,
-        max_age=SESSION_LIFETIME_DAYS * 86400,
-        httponly=True,
-        samesite="lax"
+        max_age=SESSION_LIFETIME_DAYS * 86400
     )
     return response
 
