@@ -1,10 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Импорт привычек из CSV{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Массовый импорт привычек</h2>
+
+    {% if success_count %}
+        <div class="alert alert-success">
+            Успешно загружено привычек: {{ success_count }}.
+            <a href="/main_page/habits">Перейти к списку</a>
+        </div>
+    {% endif %}
+
+    {% if errors %}
+        <div class="alert alert-error">
+            <strong>Ошибки при обработке:</strong>
+            <ul>
+                {% for err in errors %}
+                    <li>{{ err }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" class="main-form">
+        <label for="csv_file">Выберите .csv файл</label>
+        <input type="file" id="csv_file" name="file" accept=".csv" required>
+
+        <button type="submit" class="btn btn-primary">Загрузить и обработать</button>
+    </form>
+
+    <div class="info-block" style="margin-top: 20px;">
+        <h3>Формат файла CSV</h3>
+        <p>Первая строка файла должна содержать заголовки:</p>
+        <code>title,category,target_days_per_week,description</code>
+    </div>
+</div>
+{% endblock %}

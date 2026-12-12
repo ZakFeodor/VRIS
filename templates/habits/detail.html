@@ -1,10 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}{{ habit.title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>{{ habit.title }}</h2>
+        <span class="badge">{{ habit.category.name }}</span>
+    </div>
+    <p>{{ habit.description if habit.description else "Описание отсутствует" }}</p>
+    <p><strong>Цель:</strong> {{ habit.target_days_per_week }} дн. в неделю</p>
+
+    <hr>
+    <h3>История отметок (всего: {{ habit.checkins|length }})</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Дата отметки</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for checkin in habit.checkins %}
+                <tr>
+                    <td>{{ checkin.checkin_date }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td>Пока нет ни одной отметки.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div style="margin-top: 20px;">
+        <a href="/main_page/habits/{{ habit.id }}/edit" class="btn btn-primary">Редактировать</a>
+        <form method="post" action="/main_page/habits/{{ habit.id }}/delete" style="display: inline;">
+            <button type="submit" class="btn btn-danger"
+                    onclick="return confirm('Удалить привычку?')">
+                Удалить
+            </button>
+        </form>
+        <a href="/main_page/habits" class="btn btn-secondary">← Назад к списку</a>
+    </div>
+</div>
+{% endblock %}

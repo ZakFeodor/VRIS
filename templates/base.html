@@ -1,10 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Tracker habits{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-$END$
+
+    <nav>
+        <div>
+            <a href="/main_page/habits">HabitTracker</a>
+            {% if user %}
+                <a href="/main_page/habits">Привычки</a>
+                <a href="/main_page/habits/import">Импорт файла</a>
+                {% if user.role == "admin" %}
+                    <a href="/admin/users">Админ-панель</a>
+                {% endif %}
+            {% endif %}
+        </div>
+
+        <div>
+            {% if user %}
+                <span>{{ user.username }}</span>
+                <form class="inline" method="post" action="/logout">
+                    <button type="submit">Выйти</button>
+                </form>
+            {% else %}
+                <span>Гость</span>
+                <a href="/login" class="btn">Войти</a>
+                <a href="/register">Регистрация</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+
+        {% if success %}
+            <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block scripts %}{% endblock %}
+
 </body>
 </html>

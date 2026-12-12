@@ -18,6 +18,14 @@ class Base(DeclarativeBase):
 
 
 def get_db():
+    """Создает сессию базы данных для запроса.
+
+    Args:
+        None.
+
+    Returns:
+        Генератор, выдающий сессию базы данных и закрывающий ее после запроса.
+    """
     db = SessionLocal()
     try:
         yield db

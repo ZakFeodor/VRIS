@@ -1,10 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Зарегистрировать новый аккаунт</h1>
+
+    <form method="post" action="/register">
+        <div class="form-group">
+            <label for="username">Имя пользователя</label>
+            <input id="username" type="text" name="username">
+        </div>
+        <div class="form-group">
+            <label for="email">Эл. почта</label>
+            <input id="email" type="email" name="email">
+        </div>
+        <div class="form-group">
+            <label for="password">Пароль</label>
+            <input id="password" type="password" name="password">
+        </div>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+{% endblock %}

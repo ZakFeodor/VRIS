@@ -1,10 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Мои привычки{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2>Мои привычки</h2>
+    <div>
+        <a href="/main_page/habits/new" class="btn btn-primary">+ Новая привычка</a>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-title">Всего привычек</span>
+        <span class="stat-value">{{ total_habits }}</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-title">Выполнено сегодня</span>
+        <span class="stat-value" id="completed-today-count">{{ completed_today_count }}</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-title">Лучшая серия</span>
+        <span class="stat-value">{{ best_streak }} дн.</span>
+    </div>
+</div>
+
+<form method="get" action="/main_page/habits" class="filter-form">
+    <label for="category_id">Категория:</label>
+    <select name="category_id" id="category_id" onchange="this.form.submit()">
+        <option value="">Все категории</option>
+        {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if selected_category == cat.id %}selected{% endif %}>
+                {{ cat.name }}
+            </option>
+        {% endfor %}
+    </select>
+</form>
+{% if habits_data %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Привычка</th>
+                <th>Категория</th>
+                <th>Цель (дн/нед)</th>
+                <th>Серия</th>
+                <th>Сегодня</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in habits_data %}
+            <tr>
+                <td>
+                    <strong><a href="/main_page/habits/{{ item.habit.id }}">{{ item.habit.title }}</a></strong>
+                </td>
+                <td>{{ item.habit.category.name }}</td>
+                <td>{{ item.habit.target_days_per_week }}</td>
+                <td><span id="streak-{{ item.habit.id }}">{{ item.streak }} дн.</span></td>
+                <td>
+                    <button
+                        type="button"
+                        class="btn-toggle-checkin {% if item.is_done_today %}btn-done{% else %}btn-pending{% endif %}"
+                        data-habit-id="{{ item.habit.id }}">
+                        {% if item.is_done_today %}Сделано ✓{% else %}Отметить{% endif %}
+                    </button>
+                </td>
+                <td><a href="/main_page/habits/{{ item.habit.id }}/edit">Изменить</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>У вас пока нет привычек. Создайте первую или импортируйте из CSV!</p>
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/app.js"></script>
+{% endblock %}

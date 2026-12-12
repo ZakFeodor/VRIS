@@ -7,6 +7,8 @@ from app.seed import init_db
 
 
 def test_database_init():
+    """Проверяет безопасное повторное заполнение базы начальными данными.
+    """
     test_engine = create_engine("sqlite://")
     Base.metadata.create_all(test_engine)
 
